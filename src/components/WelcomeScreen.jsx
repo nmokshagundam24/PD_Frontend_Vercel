@@ -176,7 +176,8 @@ function WelcomeScreen({ onStart, error }) {
           type="text"
           value={code}
           onChange={(e) => setCode(e.target.value)}
-          placeholder="Enter the code given by your hospital"
+          placeholder="Enter your hospital code"
+          aria-describedby="hospital-code-help"
           autoComplete="off"
           autoCapitalize="characters"
           spellCheck={false}
@@ -194,6 +195,9 @@ function WelcomeScreen({ onStart, error }) {
             outline: 'none',
           }}
         />
+        <p id="hospital-code-help" style={{ margin: '-0.5rem 0 0', fontSize: '0.78rem', color: '#475569' }}>
+          Your hospital staff will give you this code.
+        </p>
         <button
           type="submit"
           className="start-button"
@@ -226,11 +230,11 @@ function WelcomeScreen({ onStart, error }) {
             <line x1="12" y1="8" x2="12.01" y2="8" />
           </svg>
           <strong style={{ color: '#0f172a', fontWeight: '700', fontSize: '0.82rem' }}>
-            Note on Tab & Session Refresh
+            Before you start
           </strong>
         </div>
         <p style={{ color: '#334155', textAlign: 'center', margin: 0 }}>
-          If you accidentally refresh this tab during the assessment, your progress will safely resume without data loss. However, completely closing the tab or browser window will clear your session to protect your privacy and start fresh.
+          Refreshing the page keeps your progress. Closing the tab, or choosing Retake Assessment, starts a new session and you'll need to enter the hospital code again.
         </p>
       </div>
     </div>
