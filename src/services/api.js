@@ -71,15 +71,39 @@ function writeString(view, offset, str) {
 // ─── API Functions ─────────────────────────────────────────────────
 
 
-export async function startSession() {
+/** Check a hospital access code. Throws with a readable message if it is wrong. */
+export async function verifyCode(code) {
+  const formData = new FormData();
+  formData.append("code", code);
+  const res = await fetch(`${API_BASE}/verify-code`, {
+    method: "POST",
+    headers: {
+      "ngrok-skip-browser-warning": "true",
+    },
+    body: formData,
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.detail || "Could not check the hospital code. Please try again.");
+  }
+  return res.json();
+}
+
+export async function startSession(code) {
   console.log("[API] POST /start-session");
+  const formData = new FormData();
+  formData.append("code", code);
   const res = await fetch(`${API_BASE}/start-session`, {
     method: "POST",
     headers: {
       "ngrok-skip-browser-warning": "true",
     },
+    body: formData,
   });
-  if (!res.ok) throw new Error("Failed to start session");
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.detail || "Failed to start session");
+  }
   return res.json();
 }
 

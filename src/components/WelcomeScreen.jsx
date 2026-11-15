@@ -89,7 +89,23 @@
 
 // export default WelcomeScreen
 
+import { useState } from 'react'
+
 function WelcomeScreen({ onStart, error }) {
+  const [code, setCode] = useState('')
+  const [checking, setChecking] = useState(false)
+
+  const handleSubmit = async (e) => {
+    e.preventDefault()
+    if (!code.trim() || checking) return
+    setChecking(true)
+    try {
+      await onStart(code.trim())
+    } finally {
+      setChecking(false)
+    }
+  }
+
   return (
     <div className="welcome-screen">
       <div className="welcome-badge">
@@ -151,9 +167,42 @@ function WelcomeScreen({ onStart, error }) {
         </div>
       )}
 
-      <button className="start-button" onClick={onStart}>
-        Begin Assessment →
-      </button>
+      <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem', width: '100%' }}>
+        <label htmlFor="hospital-code" style={{ fontSize: '0.85rem', fontWeight: 600, color: '#334155' }}>
+          Hospital code
+        </label>
+        <input
+          id="hospital-code"
+          type="text"
+          value={code}
+          onChange={(e) => setCode(e.target.value)}
+          placeholder="Enter the code given by your hospital"
+          autoComplete="off"
+          autoCapitalize="characters"
+          spellCheck={false}
+          style={{
+            width: '100%',
+            maxWidth: '320px',
+            padding: '0.8rem 1rem',
+            fontSize: '1rem',
+            textAlign: 'center',
+            letterSpacing: '0.08em',
+            borderRadius: 'var(--radius, 12px)',
+            border: '1px solid rgba(0, 212, 255, 0.35)',
+            background: 'rgba(255, 255, 255, 0.9)',
+            color: '#0f172a',
+            outline: 'none',
+          }}
+        />
+        <button
+          type="submit"
+          className="start-button"
+          disabled={!code.trim() || checking}
+          style={{ opacity: !code.trim() || checking ? 0.6 : 1, cursor: !code.trim() || checking ? 'not-allowed' : 'pointer' }}
+        >
+          {checking ? 'Checking…' : 'Begin Assessment →'}
+        </button>
+      </form>
 
       {/* Session & Tab Disclaimer */}
       <div className="welcome-disclaimer" style={{

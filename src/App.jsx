@@ -7,7 +7,7 @@ import UploadingScreen from './components/UploadingScreen'
 import TaskResultScreen from './components/TaskResultScreen'
 import ResultsScreen from './components/ResultsScreen'
 import ProgressIndicator from './components/ProgressIndicator'
-import { startSession, processTask, getFinalResult, discardTask, resetSession } from './services/api'
+import { verifyCode, startSession, processTask, getFinalResult, discardTask, resetSession } from './services/api'
 import { loadAssessmentState, saveAssessmentState, clearAssessmentState } from './services/storage'
 
 // Shuffle array function
@@ -186,6 +186,8 @@ function App() {
   const [error, setError] = useState(null)
   const [shuffledTaskItems, setShuffledTaskItems] = useState(() => initialLoaded?.shuffledTaskItems || {})
   const taskResultsRef = useRef(initialLoaded?.completedTaskResults || [])
+  // Hospital code for the NEXT session only. Kept in memory, never saved: every new participant re-enters it.
+  const [accessCode, setAccessCode] = useState(null)
 
   const TASKS = useMemo(() => {
     if (!language) return []
@@ -256,15 +258,23 @@ function App() {
     }
   }, [])
 
-  const handleStart = useCallback(() => {
-    setStage('language')
+  const handleStart = useCallback(async (code) => {
+    try {
+      setError(null)
+      await verifyCode(code)
+      setAccessCode(code)
+      setStage('language')
+    } catch (err) {
+      setError(err.message)
+    }
   }, [])
 
   const handleLanguageSelect = useCallback(async (selectedLanguage) => {
     try {
       setError(null)
       setLanguage(selectedLanguage)
-      const { participant_id } = await startSession()
+      const { participant_id } = await startSession(accessCode)
+      setAccessCode(null)
       setParticipantId(participant_id)
       taskResultsRef.current = []
       setCurrentTaskIndex(0)
@@ -298,7 +308,7 @@ function App() {
       setError(`Failed to start session: ${err.message}`)
       setStage('error')
     }
-  }, [])
+  }, [accessCode])
 
   const [isRetryingCurrentTask, setIsRetryingCurrentTask] = useState(false)
 
