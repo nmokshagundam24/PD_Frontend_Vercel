@@ -443,6 +443,18 @@ function App() {
 
   return (
     <div className="app">
+      {participantId && stage !== 'welcome' && (
+        <div className="participant-code" aria-label="Participant code">
+          <div className="participant-code-label">
+            {language === 'telugu' ? 'మీ కోడ్' : 'Your code'}
+          </div>
+          <div className="participant-code-value">{participantId}</div>
+          <div className="participant-code-hint">
+            {language === 'telugu' ? 'దీన్ని మీ డాక్టర్‌కు చెప్పండి' : 'Share this with your doctor'}
+          </div>
+        </div>
+      )}
+
       {stage !== 'welcome' && stage !== 'language' && stage !== 'error' && (
         <ProgressIndicator
           currentStage={Math.min(currentTaskIndex + 1, TASKS.length)}
