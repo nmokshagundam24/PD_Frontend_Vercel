@@ -238,7 +238,7 @@ function WelcomeScreen({ onStart, error }) {
           </strong>
         </div>
         <p style={{ color: '#334155', textAlign: 'center', margin: 0 }}>
-          Please share the 6-character red code shown at the top left of each task with your doctor.
+          Please share the 6-character red code shown at the top of each task with your doctor.
         </p>
         <p style={{ color: '#334155', textAlign: 'center', margin: 0 }}>
           Refreshing the page keeps your progress. Closing the tab, or choosing Retake Assessment, starts a new session and you'll need to enter the hospital code again.
