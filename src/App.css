@@ -2179,41 +2179,37 @@ body::after {
   color: #000000 !important;
 }
 
-/* Participant code badge — patients read this out to their doctor */
+/* Participant code badge — same pill shape as .task-badge, in red */
 .participant-code {
   position: fixed;
   top: 1.5rem;
   left: 1.5rem;
   z-index: 100;
-  padding: 0.6rem 0.9rem;
-  border-radius: 12px;
-  background: var(--bg-card, rgba(13, 22, 40, 0.85));
-  border: 1px solid var(--teal-glow, rgba(0, 212, 255, 0.25));
-  box-shadow: 0 0 12px var(--teal-glow, rgba(0, 212, 255, 0.25));
-  text-align: center;
-  backdrop-filter: blur(8px);
-}
-.participant-code-label,
-.participant-code-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255, 77, 109, 0.12);
+  border: 1.5px solid #ff4d6d;
+  color: #b4123a;
+  padding: 0.35rem 1rem;
+  border-radius: 50px;
   font-size: 0.7rem;
-  color: var(--text-secondary, #94a3b8);
-  letter-spacing: 0.04em;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  box-shadow: 0 0 12px rgba(255, 77, 109, 0.45), 0 0 2px rgba(255, 77, 109, 0.6);
 }
 .participant-code-value {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 1.4rem;
+  font-size: 0.95rem;
   font-weight: 700;
-  letter-spacing: 0.2em;
-  color: var(--teal, #00d4ff);
+  letter-spacing: 0.15em;
   user-select: all;
-  margin: 0.1rem 0;
 }
 @media (max-width: 640px) {
   .participant-code {
     top: 0.75rem;
     left: 0.75rem;
-    padding: 0.4rem 0.6rem;
+    padding: 0.3rem 0.75rem;
   }
-  .participant-code-value { font-size: 1.1rem; }
-  .participant-code-hint { display: none; }
 }

@@ -444,14 +444,14 @@ function App() {
   return (
     <div className="app">
       {participantId && stage !== 'welcome' && (
-        <div className="participant-code" aria-label="Participant code">
-          <div className="participant-code-label">
+        <div
+          className="participant-code"
+          title={language === 'telugu' ? 'దీన్ని మీ డాక్టర్‌కు చెప్పండి' : 'Share this code with your doctor'}
+        >
+          <span className="participant-code-label">
             {language === 'telugu' ? 'మీ కోడ్' : 'Your code'}
-          </div>
-          <div className="participant-code-value">{participantId}</div>
-          <div className="participant-code-hint">
-            {language === 'telugu' ? 'దీన్ని మీ డాక్టర్‌కు చెప్పండి' : 'Share this with your doctor'}
-          </div>
+          </span>
+          <span className="participant-code-value">{participantId}</span>
         </div>
       )}
 

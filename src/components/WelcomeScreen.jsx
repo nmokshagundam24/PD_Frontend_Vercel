@@ -210,8 +210,11 @@ function WelcomeScreen({ onStart, error }) {
 
       {/* Session & Tab Disclaimer */}
       <div className="welcome-disclaimer" style={{
-        marginTop: '2rem',
-        padding: '0.85rem 1.25rem',
+        boxSizing: 'border-box',
+        width: '100%',
+        maxWidth: '520px',
+        margin: '2rem auto 0',
+        padding: '1rem 1.25rem',
         background: 'rgba(0, 212, 255, 0.04)',
         border: '1px solid rgba(0, 212, 255, 0.15)',
         borderRadius: 'var(--radius, 12px)',
@@ -221,7 +224,8 @@ function WelcomeScreen({ onStart, error }) {
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
-        gap: '0.4rem'
+        justifyContent: 'center',
+        gap: '0.6rem'
       }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.45rem' }}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
@@ -233,6 +237,9 @@ function WelcomeScreen({ onStart, error }) {
             Before you start
           </strong>
         </div>
+        <p style={{ color: '#334155', textAlign: 'center', margin: 0 }}>
+          Please share the 6-character code shown at the top left of your screen with your doctor.
+        </p>
         <p style={{ color: '#334155', textAlign: 'center', margin: 0 }}>
           Refreshing the page keeps your progress. Closing the tab, or choosing Retake Assessment, starts a new session and you'll need to enter the hospital code again.
         </p>
