@@ -14,6 +14,7 @@ function TaskScreen({
   onRetryTask,
   onRetakeAssessment,
   isRetry = false,
+  participantCode,
 }) {
   const [phase, setPhase] = useState('idle') // idle, countdown, recording, complete
   const [currentItemIndex, setCurrentItemIndex] = useState(() => initialPromptIndex || 0)
@@ -303,6 +304,11 @@ function TaskScreen({
       )}
 
       <div className="task-header" style={{ textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+        {participantCode && (
+          <span className="participant-code participant-code--corner" title="Share this code with your doctor">
+            {participantCode}
+          </span>
+        )}
         <span className="task-badge">
           {language === 'telugu' ? `టాస్క్ ${taskNumber} / ${totalTasks}` : `Task ${taskNumber} of ${totalTasks}`}
         </span>

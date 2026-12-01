@@ -1,4 +1,4 @@
-function ResultsScreen({ result, language, onRestart }) {
+function ResultsScreen({ result, language, onRestart, participantCode }) {
   const isTelugu = language === 'telugu'
 
   const parkinsonsDetected = result?.final_label === 1
@@ -64,6 +64,14 @@ function ResultsScreen({ result, language, onRestart }) {
   return (
     <div className="results-screen">
       <div className="results-screen-card">
+
+        {participantCode && (
+          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '1rem' }}>
+            <span className="participant-code" title="Share this code with your doctor">
+              {participantCode}
+            </span>
+          </div>
+        )}
 
         {/* Hero icon */}
         <div

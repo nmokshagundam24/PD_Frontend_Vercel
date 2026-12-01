@@ -443,18 +443,6 @@ function App() {
 
   return (
     <div className="app">
-      {participantId && stage !== 'welcome' && (
-        <div
-          className="participant-code"
-          title={language === 'telugu' ? 'దీన్ని మీ డాక్టర్‌కు చెప్పండి' : 'Share this code with your doctor'}
-        >
-          <span className="participant-code-label">
-            {language === 'telugu' ? 'మీ కోడ్' : 'Your code'}
-          </span>
-          <span className="participant-code-value">{participantId}</span>
-        </div>
-      )}
-
       {stage !== 'welcome' && stage !== 'language' && stage !== 'error' && (
         <ProgressIndicator
           currentStage={Math.min(currentTaskIndex + 1, TASKS.length)}
@@ -486,6 +474,7 @@ function App() {
             onRetryTask={handleRetryTask}
             onRetakeAssessment={handleRetakeAssessment}
             isRetry={isRetryingCurrentTask}
+            participantCode={participantId}
           />
         )}
 
@@ -510,6 +499,7 @@ function App() {
             result={finalResult}
             language={language}
             onRestart={handleStartNewAssessment}
+            participantCode={participantId}
           />
         )}
 

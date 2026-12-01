@@ -2179,37 +2179,32 @@ body::after {
   color: #000000 !important;
 }
 
-/* Participant code badge — same pill shape as .task-badge, in red */
+/* Participant code — red pill, left side of the task card, same line as "Task X of 6" */
+.task-header { position: relative; }
+.participant-code--corner {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
 .participant-code {
-  position: fixed;
-  top: 1.5rem;
-  left: 1.5rem;
-  z-index: 100;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  background: rgba(255, 77, 109, 0.12);
-  border: 1.5px solid #ff4d6d;
+  display: inline-block;
+  background: rgba(255, 77, 109, 0.1);
+  border: 1px solid #ff4d6d;
   color: #b4123a;
-  padding: 0.35rem 1rem;
+  padding: 0.35rem 0.85rem;
   border-radius: 50px;
   font-size: 0.7rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  box-shadow: 0 0 12px rgba(255, 77, 109, 0.45), 0 0 2px rgba(255, 77, 109, 0.6);
-}
-.participant-code-value {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.95rem;
   font-weight: 700;
   letter-spacing: 0.15em;
+  line-height: normal;
+  box-shadow: 0 0 8px rgba(255, 77, 109, 0.35);
   user-select: all;
 }
-@media (max-width: 640px) {
-  .participant-code {
-    top: 0.75rem;
-    left: 0.75rem;
-    padding: 0.3rem 0.75rem;
+@media (max-width: 480px) {
+  /* Too narrow to sit beside the centered task badge: put it above instead */
+  .participant-code--corner {
+    position: static;
+    margin-bottom: 0.5rem;
   }
 }
